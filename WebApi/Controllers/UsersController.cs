@@ -2,7 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Service;
 using System.Text.Json;
-using Service;
+//using Service;
+using Repositories.Models;
 
 
 
@@ -21,18 +22,10 @@ namespace WebApi.Controllers
             this.usersService = usersService;
         }
 
-        [HttpGet]
+       [HttpGet]
         public IEnumerable<string> Get()
         {
             return new string[] { "value1", "value2" };
-        }
-
-        // GET api/<Users>/5
-        [HttpGet("{id}")]
-        public string Get(int id)
-        {
-         
-            return "value";
         }
 
         // POST api/<Users>
@@ -42,6 +35,8 @@ namespace WebApi.Controllers
              postUser=await usersService.AddUser(postUser);
             return CreatedAtAction(nameof(Get), new { id = postUser.Id }, postUser);
         }
+
+
         [HttpPost("Login")]
         public ActionResult<User> Post([FromBody] LoginUser loginUser)
         {
@@ -59,12 +54,6 @@ namespace WebApi.Controllers
         {
             await usersService.UpdateUser(id, userUpdate);
             return Ok();
-        }
-
-        // DELETE api/<Users>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
-        {
         }
     }
 }

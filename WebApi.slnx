@@ -1,4 +1,9 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="nlog.config" />
+  </Folder>
+  <Folder Name="/Solution Items/NewFolder1/" />
+  <Project Path="DTOs/DTOs.csproj" Id="9f083a54-a83f-4fd5-848b-a22d8ebffe4e" />
   <Project Path="Entities/Entities.csproj" Id="ff6b316f-555b-4061-b4fa-8f35a707be52" />
   <Project Path="Repositories/Repositories.csproj" Id="cde23b7d-2faa-4c03-9533-983f46a93983" />
   <Project Path="Service/Service.csproj" Id="d2a9f217-9261-4464-ad9d-d3b81d64496d" />

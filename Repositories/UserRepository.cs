@@ -1,5 +1,7 @@
-﻿using System.Text.Json;
-using Entities;
+﻿using Entities;
+using Repositories.Models;
+using System.Text.Json;
+//using User = Entities.User;
 
 
 
@@ -8,8 +10,8 @@ namespace Repositories
 {
     public class UserRepository : IUserRepository
     {
-        StoreDBContext _context;
-        public UserRepository(StoreDBContext context)
+        shopeContext _context;
+        public UserRepository(shopeContext context)
         {
             _context = context;
         }
@@ -19,10 +21,12 @@ namespace Repositories
             await _context.SaveChangesAsync();
             return user;
         }
-        public User GetUser(LoginUser loginuser)
+        public  User GetUser(LoginUser loginuser)
         {
             User user = _context.Users.FirstOrDefault(u => u.Email == loginuser.Email && u.Password == loginuser.Password);
             return user;
+            //User user = _context.Users.ToList().Find(u => u.Email == loginuser.Email && u.Password == loginuser.Password);
+            //return user;
         }
         public async Task UpdateUser(int id, User updateuser)
         {

@@ -1,6 +1,6 @@
 ﻿{
    "CodeGenerationMode": 6,
-   "ContextClassName": "user_login303Context",
+   "ContextClassName": "shopeContext",
    "ContextNamespace": null,
    "FilterSchemas": false,
    "IncludeConnectionString": true,
@@ -19,7 +19,23 @@
    "T4TemplatePath": null,
    "Tables": [
       {
-         "Name": "[dbo].[UserModel]",
+         "Name": "[dbo].[CATEGORIES]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ORDER_ITEM]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[ORDERS]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[PRODUCTS]",
+         "ObjectType": 0
+      },
+      {
+         "Name": "[dbo].[USERS]",
          "ObjectType": 0
       }
    ],

@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Repositories.Models;
 
+//The assignment asks the DbContext name to be a logical name for the app's domain: shope looks like a typo of shop
 public partial class shopeContext : DbContext
 {
     public shopeContext()

@@ -15,6 +15,7 @@ namespace Repositories
             _context = context;
         }
 
+        //The assignment asks the repository to implement the interface's signature: GetProducts must match IProductRepository (int? parameters)
         public async Task<(List<Product> Items, int TotalCount)> GetProducts( int position, int skip, string? desc,
              int?[] categoryids, int? minprice, int? maxprice)
         {

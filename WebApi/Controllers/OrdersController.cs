@@ -21,6 +21,7 @@ namespace WebApi.Controllers
         [HttpGet("{id}")]
         public async  Task<ActionResult<Order>> Get(int id)
         {
+            //Is the result of GetOrderById awaited here? The assignment asks for async/await in every method
             return Ok(orderService.GetOrderById(id));
         }
 

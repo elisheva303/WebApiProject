@@ -30,6 +30,7 @@ namespace WebApi.Controllers
 
         // GET api/<ProductsController>/5
         [HttpGet("{id}")]
+        //The assignment asks all functions to use async/await: return Task<ActionResult<string>> and make the method async
         public string Get(int id)
         {
             return "value";

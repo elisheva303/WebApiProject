@@ -21,6 +21,7 @@ namespace Repositories
             await _context.SaveChangesAsync();
             return user;
         }
+        //The assignment asks all functions to use async/await: return Task<User> and await FirstOrDefaultAsync()
         public  User GetUser(LoginUser loginuser)
         {
             User user = _context.Users.FirstOrDefault(u => u.Email == loginuser.Email && u.Password == loginuser.Password);

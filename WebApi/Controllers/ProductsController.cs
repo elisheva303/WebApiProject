@@ -30,6 +30,7 @@ namespace WebApi.Controllers
 
         // GET api/<ProductsController>/5
         [HttpGet("{id}")]
+        //The assignment asks all functions to use async/await: return Task<...> here too. Also, what should GET by id do? It only returns a fixed text
         public string Get(int id)
         {
             return "value";

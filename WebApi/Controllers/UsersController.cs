@@ -38,6 +38,7 @@ namespace WebApi.Controllers
 
 
         [HttpPost("Login")]
+        //The assignment asks to write a log message with ILogger when a user logs in: receive ILogger<UsersController> in the constructor and call it here
         public ActionResult<User> Post([FromBody] LoginUser loginUser)
         {
 

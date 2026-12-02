@@ -9,6 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddDbContext<shopeContext>
+    //The assignment asks to keep the connection string in appsettings and read it with IConfiguration, not to write it in the code
     (options => options.UseSqlServer("Data Source=srv2\\pupils;Initial Catalog=8900_Shop;Integrated Security=True;Trust Server Certificate=True"));
 builder.Services.AddTransient<IUserRepository,UserRepository>();
 builder.Services.AddTransient<IUserServic, UserServic>();

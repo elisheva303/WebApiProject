@@ -5,6 +5,7 @@ using System.Collections.Generic;
 
 namespace Repositories.Models;
 
+//The assignment asks the entity classes to be in the Entities project
 public partial class Product
 {
     public int Id { get; set; }

@@ -20,6 +20,7 @@ builder.Services.AddTransient<IOrderService, OrderService>();
 builder.Services.AddTransient<ICategoriesService, CategoriesService>();
 builder.Services.AddTransient<IPasswordService, PasswordService>();
 builder.Services.AddOpenApi();
+builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
 var app = builder.Build();
 

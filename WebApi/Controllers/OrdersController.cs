@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using DTOs;
+using Microsoft.AspNetCore.Mvc;
 using Repositories.Models;
 using Service;
 
@@ -11,17 +13,21 @@ namespace WebApi.Controllers
     public class OrdersController : ControllerBase
     {
         IOrderService orderService;
+        IMapper mapper;
 
-        public OrdersController(IOrderService orderService)
+        public OrdersController(IOrderService orderService, IMapper mapper)
         {
             this.orderService = orderService;
+            this.mapper = mapper;
         }
 
         // GET api/<OrdersController>/5
         [HttpGet("{id}")]
-        public async  Task<ActionResult<Order>> Get(int id)
+        public async  Task<ActionResult<OrderDtoGet>> Get(int id)
         {
-            return Ok(orderService.GetOrderById(id));
+            var order = await orderService.GetOrderById(id);
+            var orderDtoG=mapper.Map<Order,OrderDtoGet>(order); 
+            return Ok(orderDtoG);
         }
 
         // POST api/<OrdersController>
@@ -29,7 +35,8 @@ namespace WebApi.Controllers
         public async Task<ActionResult<Order>> Post([FromBody] Order order)
         { 
             order  = await orderService.AddOrder(order);
-            return CreatedAtAction(nameof(Get), new { id = order.Id }, order);
+            var orderDtoP=mapper.Map< Order,OrderDtoPost>(order);
+            return CreatedAtAction(nameof(Get), new { id = orderDtoP.orderId }, orderDtoP);
         }
         
 

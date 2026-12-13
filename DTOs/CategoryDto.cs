@@ -4,8 +4,8 @@ using System.Text;
 
 namespace DTOs
 {
-    public record CategoryDto
-    {
-        int name;
-    }
+    public record CategoryDto(string name);
+
+    
+    
 }

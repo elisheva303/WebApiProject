@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using DTOs;
+using Microsoft.AspNetCore.Mvc;
 using Repositories.Models;
 using Service;
 
@@ -11,29 +13,30 @@ namespace WebApi.Controllers
     public class ProductsController : ControllerBase
     {
         IProductService productService;
+        IMapper mapper;
 
-        public ProductsController(IProductService productService)
+        public ProductsController(IProductService productService, IMapper mapper)
         {
             this.productService = productService;
+            this.mapper = mapper;
         }
 
         // GET: api/<ProductsController>
         [HttpGet]
-        public  async Task<ActionResult<(List<Product> items, int totalcount)>> Get([FromQuery] int position, [FromQuery] int skip, [FromQuery] string? desc,
+        public  async Task<ActionResult<(List<ProductDto> items, int totalcount)>> Get([FromQuery] int position, [FromQuery] int skip, [FromQuery] string? desc,
             [FromQuery] int?[] categoryids, [FromQuery] int? minprice, [FromQuery] int? maxprice)
         {
            ( List<Product> items, int totalcount) products = await productService.GetProducts(position, skip, desc, categoryids, minprice, maxprice);
-            if (products.items == null)
+            var ProductsDto = mapper.Map<List<Product>, List<ProductDto>>(products.items);
+             //var ProductsDto = products.items.Select(product => new ProductDto(
+             //    product.ProductName, product.Price,product.Description,product.ImageName
+             //    )).ToList();
+            if (ProductsDto == null)
                 return NotFound();
-            return Ok(products);
+            return Ok(ProductsDto);
         }
 
-        // GET api/<ProductsController>/5
-        [HttpGet("{id}")]
-        public string Get(int id)
-        {
-            return "value";
-        }
+     
 
     }
 }

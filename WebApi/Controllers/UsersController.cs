@@ -4,6 +4,7 @@ using Service;
 using System.Text.Json;
 //using Service;
 using Repositories.Models;
+using AutoMapper;
 
 
 
@@ -16,10 +17,12 @@ namespace WebApi.Controllers
         // GET: api/<Users>
 
         IUserServic usersService ;
+        IMapper mapper;
 
-        public UsersController(IUserServic usersService)
+        public UsersController(IUserServic usersService, IMapper mapper)
         {
             this.usersService = usersService;
+            this.mapper = mapper;
         }
 
        [HttpGet]

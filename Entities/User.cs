@@ -3,7 +3,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Repositories.Models;
+namespace Entities;
 
 public partial class User
 {

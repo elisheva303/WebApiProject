@@ -10,8 +10,8 @@ namespace Repositories
 {
     public class UserRepository : IUserRepository
     {
-        shopeContext _context;
-        public UserRepository(shopeContext context)
+        shopContext _context;
+        public UserRepository(shopContext context)
         {
             _context = context;
         }

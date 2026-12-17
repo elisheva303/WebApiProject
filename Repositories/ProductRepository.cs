@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Entities;
 using Repositories.Models;
 using System;
 using System.Collections.Generic;
@@ -8,9 +9,9 @@ namespace Repositories
 {
     public class ProductRepository : IProductRepository
     {
-        shopeContext _context;
+        shopContext _context;
 
-        public ProductRepository(shopeContext context)
+        public ProductRepository(shopContext context)
         {
             _context = context;
         }

@@ -8,7 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
-builder.Services.AddDbContext<shopeContext>
+builder.Services.AddDbContext<shopContext>
     (options => options.UseSqlServer("Data Source=srv2\\pupils;Initial Catalog=8900_Shop;Integrated Security=True;Trust Server Certificate=True"));
 builder.Services.AddTransient<IUserRepository,UserRepository>();
 builder.Services.AddTransient<IUserServic, UserServic>();

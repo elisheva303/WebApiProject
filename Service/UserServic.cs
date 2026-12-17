@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Text;
 using Repositories;
 using Entities;
-using Repositories.Models;
 
 namespace Service
 {

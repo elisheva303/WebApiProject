@@ -1,4 +1,5 @@
-﻿using Repositories.Models;
+﻿using Entities;
+using Repositories.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -7,9 +8,9 @@ namespace Repositories
 {
     public class OrderRepository : IOrderRepository
     {
-        shopeContext _context;
+        shopContext _context;
 
-        public OrderRepository(shopeContext context)
+        public OrderRepository(shopContext context)
         {
             _context = context;
         }

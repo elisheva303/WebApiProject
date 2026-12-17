@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Repositories;
-using Repositories.Models;
+using Entities;
 using System;
 using System.Collections.Generic;
 using System.Text;

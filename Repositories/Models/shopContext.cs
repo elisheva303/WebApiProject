@@ -2,17 +2,18 @@
 #nullable disable
 using System;
 using System.Collections.Generic;
+using Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Repositories.Models;
 
-public partial class shopeContext : DbContext
+public partial class shopContext : DbContext
 {
-    public shopeContext()
+    public shopContext()
     {
     }
 
-    public shopeContext(DbContextOptions<shopeContext> options)
+    public shopContext(DbContextOptions<shopContext> options)
         : base(options)
     {
     }

@@ -4,6 +4,7 @@ using Service;
 using System.Text.Json;
 //using Service;
 using AutoMapper;
+using DTOs;
 
 
 
@@ -32,30 +33,34 @@ namespace WebApi.Controllers
 
         // POST api/<Users>
         [HttpPost]
-        public async Task<ActionResult<User>> Post([FromBody] User postUser)
+        public async Task<ActionResult<UserDtoGet>> Post([FromBody] UserDtoPost postUser)
         {
-             postUser=await usersService.AddUser(postUser);
-            return CreatedAtAction(nameof(Get), new { id = postUser.Id }, postUser);
+            var user = await usersService.AddUser(mapper.Map<User>(postUser));
+            return CreatedAtAction(nameof(Get), new { id = user.Id }, mapper.Map<UserDtoGet>(user));
+
         }
 
 
         [HttpPost("Login")]
-        public ActionResult<User> Post([FromBody] LoginUser loginUser)
+        public ActionResult<UserDtoGet> Post([FromBody] LoginUser loginUser)
         {
 
             User user = usersService.GetUser(loginUser);
             if (user == null)
                 return NotFound();
-            return Ok(user);
+            return Ok(mapper.Map<UserDtoGet>(user));
 
         }
 
         // PUT api/<Users>/5
         [HttpPut("{id}")]
-        public async Task<IActionResult> Put(int id, [FromBody] User userUpdate)
+        public async Task<IActionResult> Put(int id, [FromBody] UserDtoPost  userUpdate)
         {
-            await usersService.UpdateUser(id, userUpdate);
-            return Ok();
+               var user = mapper.Map<User>(userUpdate);
+                 user.Id = id;
+                 await usersService.UpdateUser(id, user);
+                 return Ok();
+
         }
     }
 }

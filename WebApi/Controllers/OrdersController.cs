@@ -26,15 +26,19 @@ namespace WebApi.Controllers
         public async  Task<ActionResult<OrderDtoGet>> Get(int id)
         {
             var order = await orderService.GetOrderById(id);
+            if (order == null)
+                return NotFound();
+
             var orderDtoG=mapper.Map<Order,OrderDtoGet>(order); 
             return Ok(orderDtoG);
         }
 
         // POST api/<OrdersController>
         [HttpPost]
-        public async Task<ActionResult<Order>> Post([FromBody] Order order)
+        public async Task<ActionResult<OrderDtoPost>> Post([FromBody] OrderDtoPost orderDto)
         { 
-            order  = await orderService.AddOrder(order);
+            var order = mapper.Map<OrderDtoPost, Order>(orderDto);
+            order = await orderService.AddOrder(order);
             var orderDtoP=mapper.Map< Order,OrderDtoPost>(order);
             return CreatedAtAction(nameof(Get), new { id = orderDtoP.orderId }, orderDtoP);
         }

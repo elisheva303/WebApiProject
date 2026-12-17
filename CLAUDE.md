@@ -22,6 +22,8 @@ Controller → Service → Repository → EF Core `shopContext` (SQL Server)
 | `Entities`     | Entity models (`User`, `Category`, `Product`, `Order`, `OrderItem`) and `LoginUser`, namespace `Entities`. No dependency on other projects |
 
 ## Conventions
+- Detailed coding rules are in `.claude/rules/`: `general.md` for the whole project, and one file per layer
+  (`controllers.md`, `services.md`, `repositories.md`, `dtos.md`, `entities.md`).
 - Each new feature needs: repository interface + class, service interface + class,
   a `AddTransient<I..., ...>()` registration in `Program.cs`, and a controller.
 - Controllers return DTOs, never EF entities. Map them with the injected `IMapper`

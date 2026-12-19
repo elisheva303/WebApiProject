@@ -1,38 +1,40 @@
 ﻿using Entities;
+using Microsoft.EntityFrameworkCore;
 using Repositories.Models;
-using System.Text.Json;
-//using User = Entities.User;
-
-
-
 
 namespace Repositories
 {
     public class UserRepository : IUserRepository
     {
-        shopContext _context;
+        private readonly shopContext _context;
+
         public UserRepository(shopContext context)
         {
             _context = context;
         }
+
         public async Task<User> AddUser(User user)
         {
             await _context.Users.AddAsync(user);
             await _context.SaveChangesAsync();
             return user;
         }
-        public  User GetUser(LoginUser loginuser)
+
+        public async Task<User?> GetUserById(int id)
         {
-            User user = _context.Users.FirstOrDefault(u => u.Email == loginuser.Email && u.Password == loginuser.Password);
-            return user;
-            //User user = _context.Users.ToList().Find(u => u.Email == loginuser.Email && u.Password == loginuser.Password);
-            //return user;
+            return await _context.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == id);
         }
+
+        public async Task<User?> GetUser(LoginUser loginuser)
+        {
+            return await _context.Users.AsNoTracking()
+                .FirstOrDefaultAsync(u => u.Email == loginuser.Email && u.Password == loginuser.Password);
+        }
+
         public async Task UpdateUser(int id, User updateuser)
         {
             _context.Users.Update(updateuser);
             await _context.SaveChangesAsync();
         }
     }
-
 }

@@ -9,9 +9,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddDbContext<shopContext>
-    (options => options.UseSqlServer("Data Source=srv2\\pupils;Initial Catalog=8900_Shop;Integrated Security=True;Trust Server Certificate=True"));
+    (options => options.UseSqlServer(builder.Configuration.GetConnectionString("ShopConnection")));
 builder.Services.AddTransient<IUserRepository,UserRepository>();
-builder.Services.AddTransient<IUserServic, UserServic>();
+builder.Services.AddTransient<IUserService, UserService>();
 builder.Services.AddTransient<ICategoriesRepository, CategoriesRepository>();
 builder.Services.AddTransient<IProductRepository, ProductRepository>();
 builder.Services.AddTransient<IProductService, ProductService>();

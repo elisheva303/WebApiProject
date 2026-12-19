@@ -1,12 +1,8 @@
-﻿using Entities;
+﻿using AutoMapper;
+using DTOs;
+using Entities;
 using Microsoft.AspNetCore.Mvc;
 using Service;
-using System.Text.Json;
-//using Service;
-using AutoMapper;
-using DTOs;
-
-
 
 namespace WebApi.Controllers
 {
@@ -14,21 +10,25 @@ namespace WebApi.Controllers
     [ApiController]
     public class UsersController : ControllerBase
     {
-        // GET: api/<Users>
+        private readonly IUserService usersService;
+        private readonly IMapper mapper;
+        private readonly ILogger<UsersController> logger;
 
-        IUserServic usersService ;
-        IMapper mapper;
-
-        public UsersController(IUserServic usersService, IMapper mapper)
+        public UsersController(IUserService usersService, IMapper mapper, ILogger<UsersController> logger)
         {
             this.usersService = usersService;
             this.mapper = mapper;
+            this.logger = logger;
         }
 
-       [HttpGet]
-        public IEnumerable<string> Get()
+        // GET api/<Users>/5
+        [HttpGet("{id}")]
+        public async Task<ActionResult<UserDtoGet>> Get(int id)
         {
-            return new string[] { "value1", "value2" };
+            User? user = await usersService.GetUserById(id);
+            if (user == null)
+                return NotFound();
+            return Ok(mapper.Map<UserDtoGet>(user));
         }
 
         // POST api/<Users>
@@ -37,30 +37,31 @@ namespace WebApi.Controllers
         {
             var user = await usersService.AddUser(mapper.Map<User>(postUser));
             return CreatedAtAction(nameof(Get), new { id = user.Id }, mapper.Map<UserDtoGet>(user));
-
         }
 
-
+        // POST api/<Users>/Login
         [HttpPost("Login")]
-        public ActionResult<UserDtoGet> Post([FromBody] LoginUser loginUser)
+        public async Task<ActionResult<UserDtoGet>> Post([FromBody] LoginUser loginUser)
         {
-
-            User user = usersService.GetUser(loginUser);
+            User? user = await usersService.GetUser(loginUser);
             if (user == null)
+            {
+                logger.LogWarning("Failed login attempt");
                 return NotFound();
-            return Ok(mapper.Map<UserDtoGet>(user));
+            }
 
+            logger.LogInformation("User {UserId} logged in", user.Id);
+            return Ok(mapper.Map<UserDtoGet>(user));
         }
 
         // PUT api/<Users>/5
         [HttpPut("{id}")]
-        public async Task<IActionResult> Put(int id, [FromBody] UserDtoPost  userUpdate)
+        public async Task<IActionResult> Put(int id, [FromBody] UserDtoPost userUpdate)
         {
-               var user = mapper.Map<User>(userUpdate);
-                 user.Id = id;
-                 await usersService.UpdateUser(id, user);
-                 return Ok();
-
+            var user = mapper.Map<User>(userUpdate);
+            user.Id = id;
+            await usersService.UpdateUser(id, user);
+            return Ok();
         }
     }
 }

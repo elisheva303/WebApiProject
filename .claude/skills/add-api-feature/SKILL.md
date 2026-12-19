@@ -39,7 +39,7 @@ contract and the code cannot settle it, such as what deleting a category does to
   Tools first. Hand-written changes would be lost on the next scaffold.
 - **Repository, service, controller, DTO:** extend the existing ones for that entity. Create new
   files only for an entity that has none.
-- **Names:** keep existing names even when they look wrong (`UserServic`, `CategoriesService`,
+- **Names:** keep existing names even when they look wrong (`CategoriesService`,
   `CategoryDto.name`). Other code and API clients depend on them.
 
 ## 3. Read the rules
@@ -50,7 +50,7 @@ path-scoped rules may not load on their own when you create a new file.
 Then read `references/templates.md` for the shape of each operation.
 
 **When existing code and the rules disagree, follow the rules.** Some older code predates them:
-the synchronous `GetUser`, dependencies not stored in `private readonly` fields, the
+dependencies not stored in `private readonly` fields, the
 `Console.WriteLine` in `ProductRepository`, and a PUT that returns 200. Do not copy these patterns.
 Do not fix them unasked either; mention them in the summary if they affect the feature.
 
@@ -100,8 +100,7 @@ Skip any layer that needs no change.
    routing, DI, mapping and validation: copy the solution to a temporary folder, register an
    in-memory implementation of the repository interface there, and call the endpoint. Report that
    the SQL query itself was not tested, and never present a passing build as a tested feature.
-   Changing the connection string in `Program.cs` alone does not redirect the app, because
-   `shopContext.OnConfiguring` sets it again.
+   The connection string is `ConnectionStrings:ShopConnection` in `WebApi/appsettings.json`.
 5. Stop the app if you started it, and delete any temporary copy.
 
 Finally, reread the diff against the rule files and remove unused `using`s you added.

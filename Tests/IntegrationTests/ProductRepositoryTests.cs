@@ -103,5 +103,27 @@ namespace IntegrationTests
 
             Assert.Equal(new[] { 10, 20 }, items.Select(p => p.Price));
         }
+
+        [Fact]
+        public async Task GetProductsByIds_ReturnsOnlyTheRequestedProductsThatExist()
+        {
+            var category = await data.AddCategory();
+            var ball = await data.AddProduct(category.Id, 20);
+            var game = await data.AddProduct(category.Id, 30);
+            await data.AddProduct(category.Id, 40);
+
+            await using var context = database.CreateContext();
+            var products = await new ProductRepository(context).GetProductsByIds(new[] { ball.Id, game.Id, int.MaxValue });
+
+            Assert.Equal(new[] { (ball.Id, 20), (game.Id, 30) }, products.OrderBy(p => p.Id).Select(p => (p.Id, p.Price)));
+        }
+
+        [Fact]
+        public async Task GetProductsByIds_ReturnsAnEmptyList_WhenNoIdIsGiven()
+        {
+            await using var context = database.CreateContext();
+
+            Assert.Empty(await new ProductRepository(context).GetProductsByIds(Array.Empty<int>()));
+        }
     }
 }

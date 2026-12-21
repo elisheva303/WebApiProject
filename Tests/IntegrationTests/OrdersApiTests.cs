@@ -59,13 +59,16 @@ namespace IntegrationTests
             Assert.Null(order.userName);
         }
 
-        // Current behaviour: the server keeps the total that the client sent, even when it is wrong.
+        // The server calculates the total from the prices in the database (2*20 + 1*30), whatever the client sent.
         [Fact]
-        public async Task Post_KeepsTheTotalFromTheClient()
+        public async Task Post_CalculatesTheTotal()
         {
             var created = await client.PostAsJsonAsync("/api/Orders", await NewOrder(totalPrice: 1));
+            Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+            Assert.Equal(70, (await created.Content.ReadFromJsonAsync<OrderDtoPost>())!.TotalPrice);
 
-            Assert.Equal(1, (await created.Content.ReadFromJsonAsync<OrderDtoPost>())!.TotalPrice);
+            var order = (await client.GetFromJsonAsync<OrderDtoGet>(created.Headers.Location))!;
+            Assert.Equal(70, order.TotalPrice);
         }
 
         // Current behaviour: an unknown user or product makes the database fail, so the server answers 500 instead of 400.

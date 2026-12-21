@@ -33,5 +33,11 @@ namespace Repositories
             return (products, total);
         }
 
+        public async Task<List<Product>> GetProductsByIds(IEnumerable<int> ids)
+        {
+            return await _context.Products.AsNoTracking()
+                .Where(product => ids.Contains(product.Id))
+                .ToListAsync();
+        }
     }
 }

@@ -37,7 +37,7 @@ namespace E2ETests
         public async Task DisposeAsync()
         {
             await context.DisposeAsync();
-            Assert.Empty(scriptErrors.Where(error => !expectedErrors.Any(error.StartsWith)));
+            Assert.DoesNotContain(scriptErrors, error => !expectedErrors.Any(error.StartsWith));
         }
 
         private async Task WaitForScriptError(string start)

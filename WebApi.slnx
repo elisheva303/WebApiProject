@@ -3,6 +3,11 @@
     <File Path="nlog.config" />
   </Folder>
   <Folder Name="/Solution Items/NewFolder1/" />
+  <Folder Name="/Tests/">
+    <Project Path="Tests/E2ETests/E2ETests.csproj" />
+    <Project Path="Tests/IntegrationTests/IntegrationTests.csproj" />
+    <Project Path="Tests/UnitTests/UnitTests.csproj" />
+  </Folder>
   <Project Path="DTOs/DTOs.csproj" Id="9f083a54-a83f-4fd5-848b-a22d8ebffe4e" />
   <Project Path="Entities/Entities.csproj" Id="ff6b316f-555b-4061-b4fa-8f35a707be52" />
   <Project Path="Repositories/Repositories.csproj" Id="cde23b7d-2faa-4c03-9533-983f46a93983" />

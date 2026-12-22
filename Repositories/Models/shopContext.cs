@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Repositories.Models;
 
+//In C#, class names are written in PascalCase: ShopContext
 public partial class shopContext : DbContext
 {
     public shopContext()

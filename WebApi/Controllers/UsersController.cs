@@ -40,6 +40,7 @@ namespace WebApi.Controllers
         }
 
         // POST api/<Users>/Login
+        //The assignment asks controller actions to use DTOs (for example LoginUserDto), not the type LoginUser from the Entities project
         [HttpPost("Login")]
         public async Task<ActionResult<UserDtoGet>> Post([FromBody] LoginUser loginUser)
         {
